@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12121f">
+<title>INFJ 深潜 · 进阶自我认知测试</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+:root{
+  --bg:#12121f; --bg2:#1a1a2e; --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.09); --txt:#eceaf6; --sub:#a3a0bd;
+  --acc:#8b7cf6; --acc2:#5eead4; --warn:#fbbf24; --bad:#f87171; --good:#34d399;
+}
+html,body{ height:100%; }
+body{
+  background:radial-gradient(120% 90% at 50% -10%, #241f3d 0%, var(--bg) 45%, #0d0d17 100%);
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  min-height:100vh; overflow-x:hidden;
+}
+#app{ max-width:640px; margin:0 auto; padding:0 18px 48px; min-height:100vh; position:relative; }
+
+/* 顶部进度 */
+.topbar{ position:sticky; top:0; z-index:20; padding:14px 0 10px;
+  background:linear-gradient(180deg,rgba(13,13,23,.96) 60%,rgba(13,13,23,0)); }
+.bar{ height:3px; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; }
+.bar i{ display:block; height:100%; width:0%; border-radius:99px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2)); transition:width .35s cubic-bezier(.4,0,.2,1); }
+.topmeta{ display:flex; justify-content:space-between; align-items:center; margin-top:8px;
+  font-size:12px; color:var(--sub); letter-spacing:.4px; }
+.backbtn{ background:none; border:none; color:var(--sub); font-size:13px; cursor:pointer; padding:4px 8px 4px 0; }
+.backbtn:active{ color:var(--txt); }
+
+/* 屏幕切换 */
+.screen{ animation:fade .38s ease both; }
+@keyframes fade{ from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
+
+/* 封面 */
+.cover{ padding:56px 0 20px; text-align:center; }
+.sigil{ width:78px; height:78px; margin:0 auto 22px; border-radius:26px; position:relative;
+  background:linear-gradient(140deg,rgba(139,124,246,.28),rgba(94,234,212,.16));
+  border:1px solid rgba(255,255,255,.14); display:flex; align-items:center; justify-content:center;
+  font-size:26px; letter-spacing:1px; color:#fff; box-shadow:0 12px 40px rgba(139,124,246,.24); }
+h1{ font-size:27px; font-weight:650; letter-spacing:.5px; line-height:1.35; }
+.tag{ color:var(--sub); font-size:14px; margin-top:10px; }
+.stack{ margin:30px 0 8px; display:flex; flex-direction:column; gap:8px; }
+.strow{ display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:14px;
+  background:var(--card); border:1px solid var(--line); text-align:left; }
+.stkey{ width:34px; height:34px; flex:0 0 34px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+  font-size:13px; font-weight:700; background:rgba(139,124,246,.18); color:#cfc6ff; border:1px solid rgba(139,124,246,.3); }
+.strow:nth-child(2) .stkey{ background:rgba(94,234,212,.14); color:#a9f5e8; border-color:rgba(94,234,212,.28); }
+.strow:nth-child(3) .stkey{ background:rgba(251,191,36,.13); color:#fde3a1; border-color:rgba(251,191,36,.26); }
+.strow:nth-child(4) .stkey{ background:rgba(248,113,113,.13); color:#ffc9c9; border-color:rgba(248,113,113,.26); }
+.sttxt b{ font-size:14px; font-weight:600; }
+.sttxt span{ display:block; font-size:12.5px; color:var(--sub); margin-top:1px; }
+
+.btn{ display:block; width:100%; padding:15px; margin-top:18px; border:none; border-radius:16px; cursor:pointer;
+  font-size:16px; font-weight:600; letter-spacing:.6px; color:#fff;
+  background:linear-gradient(135deg,#8b7cf6,#6d5ce0); box-shadow:0 10px 30px rgba(109,92,224,.32);
+  transition:transform .12s ease, filter .2s; font-family:inherit; }
+.btn:active{ transform:scale(.982); filter:brightness(1.08); }
+.btn.ghost{ background:var(--card); border:1px solid var(--line); color:var(--txt); box-shadow:none; font-weight:500; }
+.btn.mini{ padding:12px; font-size:14px; margin-top:10px; }
+.btn:disabled{ opacity:.4; }
+.note{ font-size:12.5px; color:var(--sub); margin-top:16px; line-height:1.75; }
+
+/* 题目 */
+.qhead{ display:flex; align-items:baseline; gap:9px; margin:26px 0 12px; }
+.qtag{ font-size:11.5px; padding:3px 9px; border-radius:99px; background:rgba(139,124,246,.16);
+  color:#c9c0ff; border:1px solid rgba(139,124,246,.28); white-space:nowrap; letter-spacing:.3px; }
+.qtag.g{ background:rgba(94,234,212,.12); color:#a5f0e2; border-color:rgba(94,234,212,.26); }
+.qtag.o{ background:rgba(251,191,36,.12); color:#f8dca0; border-color:rgba(251,191,36,.24); }
+.qtag.r{ background:rgba(248,113,113,.12); color:#ffc4c4; border-color:rgba(248,113,113,.24); }
+.qnum{ font-size:12px; color:var(--sub); margin-left:auto; font-variant-numeric:tabular-nums; }
+.qtext{ font-size:19px; font-weight:550; line-height:1.62; letter-spacing:.2px; margin-bottom:6px; }
+.qhint{ font-size:13px; color:var(--sub); margin-bottom:20px; line-height:1.7; }
+
+.opts{ display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+.opt{ display:flex; gap:13px; align-items:flex-start; padding:15px 16px; border-radius:15px; cursor:pointer;
+  background:var(--card); border:1px solid var(--line); transition:all .18s ease; text-align:left;
+  font-family:inherit; font-size:15.5px; line-height:1.62; color:var(--txt); width:100%; }
+.opt:active{ transform:scale(.99); }
+.opt .mark{ flex:0 0 24px; height:24px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; background:rgba(255,255,255,.07); color:var(--sub); margin-top:1px; transition:all .18s; }
+.opt.sel{ background:rgba(139,124,246,.15); border-color:rgba(139,124,246,.55); }
+.opt.sel .mark{ background:var(--acc); color:#fff; }
+
+/* 五点量表 */
+.lik{ display:flex; gap:7px; margin-top:26px; }
+.lik button{ flex:1; aspect-ratio:1/1.06; border-radius:14px; border:1px solid var(--line); cursor:pointer;
+  background:var(--card); color:var(--sub); font-size:17px; font-weight:600; font-family:inherit;
+  display:flex; align-items:center; justify-content:center; transition:all .16s ease; }
+.lik button:active{ transform:scale(.94); }
+.lik button.sel{ color:#fff; border-color:transparent; box-shadow:0 6px 18px rgba(139,124,246,.34); }
+.lik button.sel[data-v="1"]{ background:#4b5563; }
+.lik button.sel[data-v="2"]{ background:#6d6a94; }
+.lik button.sel[data-v="3"]{ background:#8b7cf6; }
+.lik button.sel[data-v="4"]{ background:#a78bfa; }
+.lik button.sel[data-v="5"]{ background:linear-gradient(135deg,#a78bfa,#5eead4); }
+.liklab{ display:flex; justify-content:space-between; margin-top:9px; font-size:11.5px; color:#7e7b98; letter-spacing:.2px; }
+
+.sectitle{ margin:34px 0 4px; font-size:13px; color:var(--acc2); letter-spacing:1.6px; font-weight:600; }
+
+/* 计算中 */
+.calc{ padding:110px 0; text-align:center; }
+.ring{ width:64px; height:64px; margin:0 auto 26px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.1); border-top-color:var(--acc); border-right-color:var(--acc2);
+  animation:spin 1s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg) } }
+.calctxt{ color:var(--sub); font-size:14.5px; min-height:26px; letter-spacing:.4px; }
+
+/* 结果 */
+.res{ padding-bottom:10px; }
+.hero{ margin:22px 0 20px; padding:24px 20px; border-radius:22px; text-align:center;
+  background:linear-gradient(150deg,rgba(139,124,246,.2),rgba(94,234,212,.08));
+  border:1px solid rgba(139,124,246,.3); position:relative; overflow:hidden; }
+.hero .lbl{ font-size:11.5px; letter-spacing:2.4px; color:#c3baff; }
+.hero h2{ font-size:30px; font-weight:680; margin:7px 0 3px; letter-spacing:1px; }
+.hero .sub{ font-size:13px; color:var(--sub); }
+.hero .date{ position:absolute; top:12px; right:14px; font-size:11px; color:rgba(255,255,255,.35); }
+
+.card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-top:14px; }
+.card h3{ font-size:14px; font-weight:650; letter-spacing:1.1px; margin-bottom:14px; color:#d8d3f5;
+  display:flex; align-items:center; gap:8px; }
+.card h3 em{ font-style:normal; font-size:11px; color:var(--sub); letter-spacing:.3px; font-weight:400; margin-left:auto; }
+
+.fn{ margin-bottom:15px; }
+.fn:last-child{ margin-bottom:2px; }
+.fntop{ display:flex; align-items:baseline; gap:8px; margin-bottom:6px; }
+.fnname{ font-size:14px; font-weight:600; }
+.fnrole{ font-size:11.5px; color:var(--sub); }
+.fnval{ margin-left:auto; font-size:12.5px; color:var(--sub); font-variant-numeric:tabular-nums; }
+.trk{ height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden; }
+.trk i{ display:block; height:100%; border-radius:99px; width:0; transition:width .9s cubic-bezier(.3,.9,.3,1); }
+.fnnote{ font-size:12.5px; color:var(--sub); margin-top:6px; line-height:1.62; }
+
+.alert{ border-radius:16px; padding:14px 16px; margin-top:12px; font-size:14px; line-height:1.72; }
+.alert.red{ background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.34); }
+.alert.amb{ background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.3); }
+.alert.grn{ background:rgba(52,211,153,.09); border:1px solid rgba(52,211,153,.3); }
+.alert b{ font-weight:650; }
+.alert .t{ display:block; font-size:13px; font-weight:680; letter-spacing:.6px; margin-bottom:5px; }
+.alert.red .t{ color:#ffb4b4; } .alert.amb .t{ color:#ffd98a; } .alert.grn .t{ color:#a7f3d0; }
+
+.para{ font-size:14.5px; line-height:1.82; color:#d9d6ea; }
+.para + .para{ margin-top:11px; }
+ul.li{ list-style:none; margin-top:4px; }
+ul.li li{ position:relative; padding-left:19px; font-size:14px; line-height:1.78; color:#d5d2e6; margin-bottom:9px; }
+ul.li li:before{ content:""; position:absolute; left:3px; top:10px; width:5px; height:5px; border-radius:50%; background:var(--acc); }
+ul.li li b{ color:#fff; font-weight:620; }
+ul.li.d li:before{ background:var(--bad); }
+ul.li.g li:before{ background:var(--good); }
+ul.li.o li:before{ background:var(--warn); }
+
+.act{ padding:14px 0; border-bottom:1px solid var(--line); }
+.act:last-child{ border-bottom:none; padding-bottom:2px; }
+.actn{ display:flex; gap:10px; align-items:flex-start; }
+.actbadge{ flex:0 0 26px; height:26px; border-radius:9px; background:rgba(94,234,212,.16); color:#a5f0e2;
+  border:1px solid rgba(94,234,212,.3); font-size:12px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin-top:1px; }
+.actt{ font-size:15px; font-weight:620; }
+.actd{ font-size:13.5px; color:var(--sub); line-height:1.72; margin-top:5px; padding-left:36px; }
+.actk{ font-size:12.5px; color:#a5f0e2; margin-top:5px; padding-left:36px; }
+
+.hist{ width:100%; border-collapse:collapse; font-size:12.5px; }
+.hist th{ text-align:left; color:var(--sub); font-weight:500; padding:6px 6px 9px; border-bottom:1px solid var(--line); font-size:11.5px; }
+.hist td{ padding:9px 6px; border-bottom:1px solid rgba(255,255,255,.05); font-variant-numeric:tabular-nums; }
+.hist tr:last-child td{ border-bottom:none; }
+.hist .dt{ color:var(--sub); }
+.up{ color:var(--good); } .dn{ color:var(--bad); } .fl{ color:var(--sub); }
+
+.foot{ font-size:11.5px; color:#6f6c88; line-height:1.8; margin-top:26px; padding-top:16px; border-top:1px solid var(--line); }
+.row2{ display:flex; gap:10px; } .row2 .btn{ margin-top:14px; }
+.toast{ position:fixed; left:50%; bottom:38px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+  background:rgba(30,30,48,.97); border:1px solid var(--line); color:var(--txt); padding:11px 20px;
+  border-radius:99px; font-size:13.5px; transition:all .3s; z-index:99; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+.chip{ display:inline-block; font-size:11.5px; padding:3px 10px; border-radius:99px; margin:0 6px 6px 0;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--sub); }
+@media (max-width:380px){ .qtext{ font-size:17.5px } .hero h2{ font-size:26px } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar" id="topbar" style="display:none">
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="topmeta">
+      <button class="backbtn" id="backbtn">‹ 上一题</button>
+      <span id="progtext">0 / 46</span>
+    </div>
+  </div>
+  <div id="view"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= 题库 ================= */
+var QA = [
+ {q:"朋友做了一个明显会吃亏的决定，你更常——",
+  a:"先把他的情绪和处境接住，再想办法让他自己看见问题",
+  b:"先在心里明确“这件事对/错”，然后直接表达我的立场"},
+ {q:"下面哪句话更戳你——",
+  a:"“你其实一直在替别人考虑，很少有人替你考虑。”",
+  b:"“你其实一直在努力证明自己，很少有人真的认可你。”"},
+ {q:"你脑子里长期在跑的那个进程是——",
+  a:"“这套说法内部自洽吗？这个概念和那个概念的边界在哪？”",
+  b:"“这件事跟我的价值排序冲突吗？我到底想要什么？”"},
+ {q:"关于身体和感官——",
+  a:"我经常忽略饿、累、冷、疼，被人提醒才反应过来；一到陌生环境就容易累",
+  b:"我对身体信号很敏感，也享受运动、动手、当下带来的爽感"},
+ {q:"需要推进一件事时，你的第一反应是——",
+  a:"我得先把人理顺，让大家都舒服、都愿意，事情才推得动",
+  b:"我得先把结构、流程、分工定下来，事情自然就推得动了"},
+ {q:"当“很多种可能性”涌上来的时候，你的感受更接近——",
+  a:"兴奋：“还能这样？我们试试这个、再试试那个”",
+  b:"疲惫和自我怀疑：“万一全错了呢，我是不是想太多了”"},
+ {q:"关于过去的经验和熟悉的东西——",
+  a:"我有一批固定的仪式 / 老歌 / 熟悉的味道 / 同一家店，动它们我会很不安",
+  b:"我基本不依赖旧经验，也懒得复盘过去，往前走就行"},
+ {q:"被伤到很深的时候，你有没有过这种时刻——",
+  a:"突然变得极其冷漠，一句话精准打在对方最痛的地方，事后自己都吓一跳",
+  b:"从来没有。就算生气，我也做不出刻意伤人的事"}
+];
+
+var QB = [
+ {q:"我能从一堆碎片信息里直接抓出“这件事的核心是什么”，别人还在纠结细节",f:"ni",k:"h"},
+ {q:"跟一个人或一件事接触几次之后，我会“一下子知道”结果，但说不清是怎么推出来的",f:"ni",k:"h"},
+ {q:"我经常沉浸于“我看透了本质”的快感里，但迟迟不落地、不执行",f:"ni",k:"i"},
+ {q:"我的预判事后能被验证；更重要的是，事后我能把因果链讲清楚",f:"ni",k:"h"},
+ {q:"我用“意义感”当挡箭牌，逃避那些琐碎但必须做的具体事务",f:"ni",k:"i"},
+ {q:"走进一个房间，我能立刻感觉到“这里的情绪温度”，哪怕大家表面都在笑",f:"fe",k:"h"},
+ {q:"我能照顾别人的状态，同时不被对方的情绪接管",f:"fe",k:"h"},
+ {q:"我能开口说“我需要……”，而不只是等别人猜到",f:"fe",k:"h"},
+ {q:"在关系里我长期是“照顾者”那个角色，很少有人真的照顾我",f:"fe",k:"i"},
+ {q:"我很难拒绝别人，拒绝之后会内疚很久，反复回想自己是不是太过分了",f:"fe",k:"i"},
+ {q:"争论的时候，我能精确指出“你说的 A 和你说的 B 其实不是一个概念”",f:"ti",k:"h"},
+ {q:"我有一套自己的分析框架 / 术语 / 分类系统，而且会不断修订它",f:"ti",k:"h"},
+ {q:"我能把我的“直觉”翻译成别人可以检验的逻辑步骤",f:"ti",k:"h"},
+ {q:"我在脑子里反复拆解、反复重建，但因为“还没想完美”所以从来不输出",f:"ti",k:"i"},
+ {q:"需要快速决策的时候，我会陷进“再想想、再分析一下”，等我想明白时机已经过了",f:"ti",k:"i"},
+ {q:"我能察觉身体此刻的状态：呼吸、肩颈、胃、疲劳程度",f:"se",k:"h"},
+ {q:"我能连续 30 分钟做一件纯感官的事（走路、做饭、拉伸、整理），不打开手机，也不觉得浪费",f:"se",k:"h"},
+ {q:"我允许自己单纯地享受物质和感官的快乐，不觉得那是“堕落”或“没意义”",f:"se",k:"h"},
+ {q:"突发状况来临时（有人晕倒、东西砸了、计划全崩），我能立刻动手处理，不僵住",f:"se",k:"h"},
+ {q:"我经常忘记吃饭 / 熬夜到身体报警 / 长期久坐不动，把这些当作“为理想付出的代价”",f:"se",k:"i"}
+];
+
+var QC = [
+ {q:"受伤 / 委屈之后，我不会跟人说，而是自己关起来反复分析“为什么会这样、他到底什么意思”",p:0},
+ {q:"我经历过连续几天甚至几周的精神内耗：不出门、不社交、不干活，只在脑子里转，越想越觉得世界没救",p:0},
+ {q:"我会有突然的感官放纵：暴食、狂买、刷剧到天亮、说走就走的逃离",p:1},
+ {q:"崩到极点的时候，我的现实功能全面罢工——连吃饭、洗澡、回消息、出门都做不到",p:1},
+ {q:"我对最亲近的人反而容易起无名火：“凭什么永远是我在体谅别人”",p:2},
+ {q:"我会莫名其妙想“消失”一段时间，不回消息、不看群、断联所有人，然后事后又很内疚",p:2},
+ {q:"被否定到极点时，我会突然变得极其冷漠，说出一句精准伤人的话，让对方彻底闭嘴",p:3},
+ {q:"我对某个人“判了死刑”：拉黑、删除、从心里彻底除名，一点波澜都没有，甚至觉得解脱",p:3},
+ {q:"自我攻击时我会说：“你就是想太多、太理想化、根本不切实际。”有时我也用这句话攻击别人",p:4},
+ {q:"我用“效率、结果、KPI”羞辱自己：“你除了想，做成了什么？你有什么资格休息？”",p:4},
+ {q:"我会反复回放多年前的尴尬 / 受伤场面，尤其睡前；也会用“我就是这样的人”终止一切讨论",p:5},
+ {q:"压力大的时候我会退回旧习惯和舒适区：同一家店、同一首歌、同一种生活方式，谁也别想让我改",p:5}
+];
+
+var QD = [
+ {q:"我总在帮那些“看起来需要拯救”的人，明知道会被消耗还是停不下来",flag:"救赎者情结"},
+ {q:"我用“精神成长 / 我在修行 / 一般人不懂”来解释现实里的失败和不作为",flag:"灵性逃避"},
+ {q:"因为“还没准备好 / 还不够好”，我搁置了超过三个月的重要事情",flag:"完美主义瘫痪"},
+ {q:"我常把自己的直觉当成事实告诉别人，被质疑时会觉得“是你不懂”",flag:"洞察独断化"},
+ {q:"我长期睡眠不足 / 饮食不规律 / 几乎不运动，但觉得这些以后再说",flag:"慢性透支"},
+ {q:"我能为了真正在意的事长时间独自钻研，不需要外界反馈也停不下来",flag:"深度工作资产",good:true}
+];
+
+var PAIRS = ["Ni-Ti 死循环","Se 崩溃（Grip）","Fe 耗竭与怨恨","Fi 恶魔面","Ne/Te 批评家","Si 老顽固"];
+var FN = {
+ ni:{n:"Ni 内倾直觉",r:"主导 · 英雄",max:15,im:10},
+ fe:{n:"Fe 外倾情感",r:"辅助 · 父母",max:15,im:10},
+ ti:{n:"Ti 内倾思维",r:"第三 · 孩子",max:15,im:10},
+ se:{n:"Se 外倾感觉",r:"劣势 · 灵魂",max:20,im:5}
+};
+
+/* 展平成统一题序 */
+var ITEMS = [];
+QA.forEach(function(_,i){ ITEMS.push({id:"a"+(i+1),sec:"A",idx:i}); });
+QB.forEach(function(_,i){ ITEMS.push({id:"b"+(i+1),sec:"B",idx:i}); });
+QC.forEach(function(_,i){ ITEMS.push({id:"c"+(i+1),sec:"C",idx:i}); });
+QD.forEach(function(_,i){ ITEMS.push({id:"d"+(i+1),sec:"D",idx:i}); });
+var TOTAL = ITEMS.length;
+
+var SECINFO = {
+ A:{tag:"第一部分 · 类型校验",cls:"",hint:"情境二选一。选<b>更接近你</b>的那个，不是<b>更好</b>的那个。两个都像的话，选更频繁出现的。",lab:null},
+ B:{tag:"第二部分 · 功能发展度",cls:"g",hint:"按“像不像最近三个月的我”打分。这一部分<b>分数高低不代表好坏</b>，只代表这个功能在你身上有多活跃。",lab:["完全不像","不像","一般","比较像","非常像"]},
+ C:{tag:"第三部分 · 压力下的阴影",cls:"r",hint:"回答<b>过去半年</b>里这种情况出现的频率和强度。这一部分<b>分数越高越需要警惕</b>。",lab:["从未","很少","有时","经常","几乎总是"]},
+ D:{tag:"第四部分 · 潜力与危险",cls:"o",hint:"频率打分，没有总分，逐题看。",lab:["从来没有","很少","有时","经常","几乎总是"]}
+};
+
+/* ================= 状态 ================= */
+var ans = {}, cur = 0, started = false;
+var view = document.getElementById("view");
+var topbar = document.getElementById("topbar");
+var barfill = document.getElementById("barfill");
+var progtext = document.getElementById("progtext");
+var backbtn = document.getElementById("backbtn");
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},1800); }
+
+/* ================= 封面 ================= */
+function renderCover(){
+ started=false; cur=0; ans={};
+ topbar.style.display="none";
+ var pg=loadProg();
+ var canResume = !!(pg && pg.ans && pg.cur>0 && pg.cur<TOTAL);
+ view.innerHTML =
+ '<div class="screen cover">'+
+  '<div class="sigil">Ni</div>'+
+  '<h1>INFJ 深潜</h1>'+
+  '<div class="tag">进阶自我认知测试 · v1.0 · 共 '+TOTAL+' 题 · 约 25 分钟</div>'+
+  '<div class="stack">'+
+   '<div class="strow"><div class="stkey">Ni</div><div class="sttxt"><b>内倾直觉 · 主导</b><span>“我就是知道”——意义、预判、时间感</span></div></div>'+
+   '<div class="strow"><div class="stkey">Fe</div><div class="sttxt"><b>外倾情感 · 辅助</b><span>读空气、照顾人、维系和谐</span></div></div>'+
+   '<div class="strow"><div class="stkey">Ti</div><div class="sttxt"><b>内倾思维 · 第三</b><span>内在逻辑自洽、拆解、精确定义</span></div></div>'+
+   '<div class="strow"><div class="stkey">Se</div><div class="sttxt"><b>外倾感觉 · 劣势</b><span>身体、当下、感官、现实执行</span></div></div>'+
+  '</div>'+
+  '<button class="btn" id="start">开 始 测 试</button>'+
+  (canResume?'<button class="btn ghost mini" id="resume">继续上次未完成的（第 '+(pg.cur+1)+' 题）</button>':'')+
+  '<button class="btn ghost mini" id="hist">查看历史结果</button>'+
+  '<div class="note" style="opacity:.6;margin-top:14px">单文件网页 · 离线可用 · 不联网 · 不上传任何数据 · 可直接转发给朋友</div>'+
+  '<div class="note">这套题不只测四个字母，它测字母底下那一层：<br>你的四个功能各自发展到了哪一步，以及压力大时<br>第 5–8 位的<b style="color:#c9c0ff">阴影功能</b>（Ne / Si / Te / Fi）会怎么接管你。<br><br>请凭第一反应作答。答“真实的我”，不是“理想中的我”。</div>'+
+ '</div>';
+ document.getElementById("start").onclick=function(){ started=true; cur=0; renderQ(); };
+ var rb=document.getElementById("resume");
+ if(rb) rb.onclick=function(){ ans=pg.ans||{}; cur=pg.cur||0; started=true; renderQ(); };
+ document.getElementById("hist").onclick=renderHistory;
+}
+
+/* ================= 题目渲染 ================= */
+function renderQ(){
+ if(cur<0) cur=0;
+ if(cur>=TOTAL){ return finish(); }
+ var it=ITEMS[cur], info=SECINFO[it.sec];
+ topbar.style.display="block";
+ var pct=Math.round(cur/TOTAL*100);
+ barfill.style.width=pct+"%";
+ progtext.textContent=(cur+1)+" / "+TOTAL;
+ backbtn.style.visibility = cur===0 ? "hidden":"visible";
+
+ var firstOfSec = (cur===0) || (ITEMS[cur-1].sec!==it.sec);
+ var head = firstOfSec ? '<div class="sectitle">'+info.tag+'</div>' : '';
+ var body="";
+
+ if(it.sec==="A"){
+  var d=QA[it.idx];
+  body='<div class="qtext">'+esc(d.q)+'</div>'+
+   '<div class="opts">'+
+    '<button class="opt'+(ans[it.id]==="A"?" sel":"")+'" data-v="A"><span class="mark">A</span><span>'+esc(d.a)+'</span></button>'+
+    '<button class="opt'+(ans[it.id]==="B"?" sel":"")+'" data-v="B"><span class="mark">B</span><span>'+esc(d.b)+'</span></button>'+
+   '</div>';
+ } else {
+  var arr = it.sec==="B"?QB : it.sec==="C"?QC : QD;
+  var d2 = arr[it.idx];
+  var v = ans[it.id];
+  var btns="";
+  for(var n=1;n<=5;n++){
+   btns+='<button data-v="'+n+'" class="'+(v===n?"sel":"")+'">'+n+'</button>';
+  }
+  body='<div class="qtext">'+esc(d2.q)+'</div>'+
+   '<div class="lik">'+btns+'</div>'+
+   '<div class="liklab"><span>'+info.lab[0]+'</span><span>'+info.lab[4]+'</span></div>';
+ }
+
+ view.innerHTML = '<div class="screen">'+ head +
+  '<div class="qhead"><span class="qtag '+info.cls+'">'+info.tag.split(" · ")[1]+'</span>'+
+  '<span class="qnum">第 '+(cur+1)+' 题</span></div>'+
+  (firstOfSec?'<div class="qhint">'+info.hint+'</div>':'')+
+  body+'</div>';
+
+ var els = view.querySelectorAll(".opt, .lik button");
+ Array.prototype.forEach.call(els,function(el){
+  el.onclick=function(){
+   var val = el.getAttribute("data-v");
+   ans[it.id] = (it.sec==="A") ? val : parseInt(val,10);
+   Array.prototype.forEach.call(els,function(x){ x.classList.remove("sel"); });
+   el.classList.add("sel");
+   setTimeout(function(){ cur++; saveProg(); renderQ(); }, 210);
+  };
+ });
+ window.scrollTo(0,0);
+}
+
+backbtn.onclick=function(){ if(cur>0){ cur--; renderQ(); } };
+
+/* ================= 计分 ================= */
+function sumKeys(keys){ var s=0; keys.forEach(function(k){ s+=(ans[k]||0); }); return s; }
+function avg2(a,b){ return ((ans[a]||0)+(ans[b]||0))/2; }
+
+function compute(){
+ var r={};
+ r.niH = sumKeys(["b1","b2","b4"]);  r.niI = sumKeys(["b3","b5"]);
+ r.feH = sumKeys(["b6","b7","b8"]);  r.feI = sumKeys(["b9","b10"]);
+ r.tiH = sumKeys(["b11","b12","b13"]); r.tiI = sumKeys(["b14","b15"]);
+ r.seH = sumKeys(["b16","b17","b18","b19"]); r.seI = ans["b20"]||0;
+ var hs=[r.niH,r.feH,r.tiH,r.seH];
+ r.gap = Math.max.apply(null,hs)-Math.min.apply(null,hs);
+ r.pairs=[avg2("c1","c2"),avg2("c3","c4"),avg2("c5","c6"),avg2("c7","c8"),avg2("c9","c10"),avg2("c11","c12")];
+ r.shadow=0; for(var i=1;i<=12;i++) r.shadow+=(ans["c"+i]||0);
+ r.d=[]; for(var j=1;j<=6;j++) r.d.push(ans["d"+j]||0);
+ r.risks=[]; for(var k=0;k<5;k++){ if(r.d[k]>=4) r.risks.push({n:QD[k].flag,v:r.d[k]}); }
+ r.asset = r.d[5];
+ r.a=[]; for(var m=1;m<=8;m++) r.a.push(ans["a"+m]||"");
+ r.subtype=judge(r);
+ r.date=new Date();
+ return r;
+}
+
+function judge(r){
+ if(r.shadow>=41 || r.pairs.filter(function(x){return x>=3.5;}).length>=2) return 4;
+ if(r.feH>=12 && r.seH<=14 && (r.pairs[2]*2)>=7) return 3;
+ if(r.tiH>=r.niH || (r.tiH>=12 && (r.pairs[0]*2)>=7)) return 2;
+ if(r.niH>=12 && r.feH>=12 && r.shadow<=24) return 1;
+ /* 兜底：按最突出的问题归类 */
+ if(r.seH<=9) return 3;
+ if(r.tiH>=12) return 2;
+ if(r.shadow>=30) return 4;
+ return 2;
+}
+
+var SUBS = {
+ 1:{name:"守夜人",en:"整合型",
+    desc:"Ni 提供方向感，Fe 提供连接力，Ti 帮你把洞察说清楚，Se 让你活得下去。你在人群里是那种“话不多但大家会看向他”的人。你能共情但不被吞掉，能独处但不封闭。",
+    good:["判断准 + 能落地 + 能带人，三样齐了，这在 INFJ 里不到两成","抗压性远高于其他三型，能在长期项目里持续输出","天然具备“安静的领导力”——不靠气场，靠别人信你看得远"],
+    blind:["容易变成所有人的情绪垃圾桶，因为“你看起来撑得住”","整合状态会让人放松警惕，忘了这套平衡需要每天维护","可能低估别人的混乱程度，觉得“这有什么好想不开的”"],
+    crash:"长期给太多、没人补 → 某天突然对最亲的人爆发（Fi 恶魔）→ 断联 → 内疚 → 回落到殉道者或闭关者。",
+    todo:"这个阶段别急着“更进一步”。把重心放在<b>输出与传承</b>——写作、带人、做产品、建体系。你的价值现在处在复利期。"},
+ 2:{name:"解读者",en:"Ti 偏重型",
+    desc:"你的 Ni-Ti 通道特别强，喜欢在脑子里建模、拆解、建自己的解释体系。你对“逻辑不自洽”的忍耐度极低，对人际那套反而有点懒得应付。你可能是 INFJ 里最像 INTJ 的一种。",
+    good:["深度分析能力：能把一个模糊的领域拆成清晰的框架","洞察力 + 表达精度，适合研究、写作、咨询、产品设计、战略","不容易被情绪煽动，在争议里能保持冷静"],
+    blind:["<b>Ni-Ti 循环风险最高</b>：想得越多越不出门，越不出门越想","Fe 被冷落久了会“生锈”，然后你会把不会处理人际归因成“人太复杂”","容易用“我分析过了”替代“我去验证了”"],
+    crash:"长期闭关 → 与现实脱节 → 发现别人的方案早就落地了 → Te 批评家上线羞辱自己 → 更深的闭关。",
+    todo:"强制外部化。<b>每周至少一次把你的分析讲给一个活人听</b>，让对方挑毛病。你的框架只有被人质疑过，才算真的存在。"},
+ 3:{name:"殉道者",en:"Fe 过载型",
+    desc:"你的共情能力是天赋级别的，但边界几乎为零。你总是那个先让步、先道歉、先体谅的人。你身上长期有一种“温和的疲惫”。别人说你善良，你心里想的是“我快撑不住了”。",
+    good:["建立信任的速度极快，别人愿意跟你说真话","团队里的黏合剂、危机里的稳定器","天生适合助人行业：心理咨询、教育、医护、HR、用户研究、社群"],
+    blind:["<b>Se 几乎必然是你最低的一项</b>：能量全给了别人，身体自己扛","分不清“我在乎他”和“我怕他不喜欢我”","长期压抑 → 怨恨积累 → 突然爆发，爆发时你自己都觉得陌生"],
+    crash:"忍耐 → 忍耐 → 因为一件小事彻底炸 → 说出很重的话 → door slam → 极度内疚 → 补偿性付出 → 循环。",
+    todo:"<b>边界训练是唯一的解药</b>，而且要具体到“这句话怎么开口”。下面给你的行动方案里，Fe 模块请优先做。"},
+ 4:{name:"闭关者",en:"阴影主导型",
+    desc:"你现在（或不久前）正处在一段重度消耗里。可能是关系、可能是工作、可能是一场没人知道的内心地震。对外你大概是：回消息变慢、社交归零、“我最近有点累”。对内是：脑子停不下来，身体动不了。",
+    good:["先说一句：<b>这个状态不是失败，是系统保护</b>","INFJ 的信息处理量本来就大，你需要比一般人更多的独处时间来消化","问题不在“闭关”，只在“关太久出不来”"],
+    blind:["阴影状态下的判断会被 Ni-Ti 循环染成灾难色，你会以为那是清醒","Fe 通道关闭后，循环没有断路器，会自己加速","身体通常已经先垮了，但你会把它当成“意志力的问题”"],
+    crash:"想 → 不动 → 更想 → Se 崩溃（暴食/狂买/刷到天亮）→ 更深的自我否定。",
+    todo:"<b>①不做重大决定</b>（不分手、不辞职、不拉黑、不搬家）；<b>②先修身体再修心</b>（睡觉、吃饭、晒太阳、走 20 分钟，这是唯一入口）；<b>③找一个活人说话</b>——Fe 是 Ni-Ti 死循环唯一的断路器。"}
+};
+
+/* ================= 结果页 ================= */
+function fnBlock(key,val,note,color){
+ var f=FN[key], pct=Math.max(4,Math.round(val/f.max*100));
+ return '<div class="fn"><div class="fntop"><span class="fnname">'+f.n+'</span>'+
+  '<span class="fnrole">'+f.r+'</span><span class="fnval">'+val+' / '+f.max+'</span></div>'+
+  '<div class="trk"><i style="width:0;background:'+color+'" data-w="'+pct+'"></i></div>'+
+  (note?'<div class="fnnote">'+note+'</div>':'')+'</div>';
+}
+function fnNote(key,v){
+ if(key==="ni") return v>=12?"主导功能成熟，你的直觉值得信任，是核心资产。":v>=9?"发展中：直觉准但讲不清，需要刻意补 Ti。":"⚠️ Ni 可能在被误用（当成逃避现实的借口）。";
+ if(key==="fe") return v>=12?"辅助功能健康，能照顾人也能守住自己。":v>=9?"共情能力强但边界薄弱，容易过载。":"⚠️ 可能 Fe 已耗竭进入关闭状态。";
+ if(key==="ti") return v>=12?"第三功能开发良好——这是 INFJ 里最稀缺的组合。":v>=9?"有分析欲但容易停在脑内，需要强制输出。":"Ti 未开发：你的洞察很难被验证、被传递、被变现。";
+ return v>=15?"劣势功能开发良好，很少见，非常宝贵。":v>=10?"及格线：能维持，但压力大时第一个崩的就是这里。":"🔴 最高优先级：你的身心系统已在透支边缘。";
+}
+function fnColor(key,v){
+ var m=FN[key].max;
+ var ratio=v/m;
+ if(ratio>=0.8) return "linear-gradient(90deg,#34d399,#5eead4)";
+ if(ratio>=0.6) return "linear-gradient(90deg,#8b7cf6,#a78bfa)";
+ if(ratio>=0.45) return "linear-gradient(90deg,#fbbf24,#fcd34d)";
+ return "linear-gradient(90deg,#f87171,#fb923c)";
+}
+function lvl(x){ return x>=3.5?["🔴 高危","bad"]:x>=2.1?["⚠️ 注意","amb"]:["✅ 稳定","grn"]; }
+
+function buildActions(r){
+ var acts=[];
+ function push(w,t,d,k){ acts.push({w:w,t:t,d:d,k:k}); }
+ if(r.seH<=9) push(100,"把身体当成第一优先级","Se 健康分只有 "+r.seH+"/20。这不是意志力问题，是系统问题。从今天起只做三件事：固定就寝时间（±30 分钟）、一天三餐、每天 20 分钟无手机走路。","检验：一周达标 5/7 天。别加别的，先做这一条。");
+ else if(r.seH<=14) push(60,"Se 落地训练","你的身体通道在及格线附近，压力大时它第一个崩。每天睡前 3 分钟身体扫描；焦虑上头时用 5-4-3-2-1 感官锚定（看 5 样、听 4 声、摸 3 样、闻 2 种、尝 1 种）；每周一次手工事。","检验：连续 14 天走路不断；焦虑峰值有下降。");
+ if(r.feI>=7||r.pairs[2]>=3.5) push(95,"Fe 边界训练","你的失衡分 "+r.feI+"/10。练三句话：①延迟回应“我需要想一下，晚点回你”②拒绝三句式（肯定对方 → 说明限制 → 给替代方案）③每天一次说“我需要……”。","检验：拒绝后 24 小时内<b>不做补偿性付出</b>。内疚不会立刻消失，那是正常的戒断反应。");
+ if(r.pairs[0]>=3.5) push(92,"给 Ni-Ti 循环装断路器","你的循环分 "+r.pairs[0].toFixed(1)+"/5，这是 INFJ 最贵的一个坑。断路器只有一个：<b>Fe</b>。想超过 40 分钟没有新信息进来，就立刻停止分析，去找一个活人说话，或者出门走 20 分钟。","检验：一周内“想而不说”的时长明显下降。");
+ if(r.pairs[1]>=3.5) push(88,"Se 崩溃预案","你的 Grip 分 "+r.pairs[1].toFixed(1)+"/5。崩溃不是道德失败，是长期透支的账单。提前写好一张卡：出现暴食/狂买/刷剧冲动的瞬间，先做 5-4-3-2-1，再喝一杯水，再走 10 分钟。","检验：把冲动到行动之间拉开 15 分钟。");
+ if(r.pairs[3]>=3.5) push(90,"拦住 Fi 恶魔与 door slam","你的 Fi 阴影分 "+r.pairs[3].toFixed(1)+"/5。<b>怨恨是攒出来的，不是天生的。</b>规则：心里一开始给对方“记账”，当天就说出来，哪怕只说一句“你刚才那样我有点难受”。小冲突及时处理，就不会有大爆炸。","检验：48 小时冷静协议（下面单独给你）。");
+ if(r.pairs[4]>=3.5) push(70,"关掉 Te 批评家","你在用“效率、结果”羞辱自己。换一句话：<b>“我现在的任务不是做出成果，是把身体修好。”</b> 批评家出现时，把它写下来，然后在后面补一句“这句话是阴影说的，不是事实”。","检验：一周内自我羞辱的次数减少。");
+ if(r.pairs[5]>=3.5) push(65,"松动 Si 老顽固","“我就是这样的人”这句话正在替你封口。每周故意做一件小小的不一样的事：换一条路、点一个没吃过的、跟一个很久没联系的人说句话。","检验：一周 1 次，连续 4 周。");
+ if(r.tiH<=8) push(78,"Ti 输出训练","你的 Ti 健康分只有 "+r.tiH+"/15，这意味着你的洞察很难被验证、被传递、被变现。每次“就是知道”之后，逼自己写下：我看到了什么 → 我推断了什么 → 依据是什么 → 可能错在哪。","检验：每周 1 条完整链条；每周 1 篇 300 字公开输出。");
+ else if(r.tiI>=7) push(72,"用 70% 原则打断完美主义","你想清楚 100% 才动手，所以经常不动。改成：想清楚 70% 就开始，剩下 30% 在行动里补。小事 5 分钟上限、中事 1 天、大事 3 天，到点必须选，选完不复议。","检验：一周内因“没想好”而错过的事 = 0。");
+ r.risks.forEach(function(x){
+  if(x.n==="救赎者情结") push(85,"三条硬规则","针对消耗型关系：不借钱、不替对方做决定、不为对方的情绪负责。你的共情不是无限的公共资源。","检验：一周内没有为别人牺牲自己的必要休息。");
+  if(x.n==="灵性逃避") push(84,"给“意义”加一道现实检验","每次冒出“我在成长 / 一般人不懂”这类念头，立刻问一句：<b>“所以我今天具体做了什么？”</b> 答不出来就说明 Ni 正在当麻醉剂。","检验：每个“洞察”后面都跟着一个具体动作。");
+  if(x.n==="完美主义瘫痪") push(80,"把搁置的事砍到最小","不要“重新开始”，只要“打开文件写一行”。丑陋的成品永远胜过完美的草稿。","检验：那件搁置超过三个月的事，本周动了一次。");
+  if(x.n==="洞察独断化") push(62,"开预判日志","记下你的直觉预判 + 日期 + 信心度（1–10），三个月后回看命中率。这是你唯一能客观认识自己直觉的办法。","检验：日志里有 10 条以上记录。");
+  if(x.n==="慢性透支" && r.seH>9) push(96,"身体账单已经在计息","这条优先级高于一切心理工作。Se 崩溃期的任何“心灵成长”都是无效的。先睡、先吃、先动。","检验：连续 7 天睡眠 ≥6.5 小时。");
+ });
+ if(r.asset>=4) push(40,"保护好你的深度工作能力","D6 = "+r.asset+"/5，这是资产不是问题。但要给它设一个出口：<b>每周固定输出一次</b>，否则它会变成又一种自我封闭。","检验：连续 4 周不断更。");
+ if(acts.length<3){
+  push(30,"把平衡维护成制度","你现在没有明显短板，最大的风险是“忘了维护”。每周花 5 分钟记一次：本周 Se 三件套达标几天、拒绝了几次、公开输出了几次、断联冲动出现了几次。","检验：连续 4 周有记录。数字不会像自我报告那样骗你。");
+  push(26,"开预判日志","记下你的直觉预判 + 日期 + 信心度（1–10），三个月后回看命中率。这是你唯一能客观认识自己直觉的办法，也能防止洞察慢慢独断化。","检验：三个月后能算出自己的真实命中率。");
+  push(22,"做一次季度外部反馈","找 3 个不同关系的人（家人 / 同事 / 老朋友），问同样三个问题：我最大的优点是什么？我最容易在哪件事上出问题？过去一年我有什么变化？","检验：这一步的价值超过你自己想三个月——盲区按定义就是你自己看不见的。");
+ }
+ acts.sort(function(a,b){ return b.w-a.w; });
+ return acts.slice(0,5);
+}
+
+function typeCheck(r){
+ var a=r.a, out=[];
+ if(a[5]==="A"&&a[2]==="A") out.push(["amb","你可能是 INFP，不是 INFJ","A6 选 A（可能性让你兴奋）+ A3 偏 A，这个组合更像 Ne+Fi 的结构。建议找 INFP 版本重测一次对照。"]);
+ if(a[4]==="B"&&a[1]==="B"&&a[2]==="A") out.push(["amb","你更可能是 INTJ","A5 选 B（先定结构流程）+ A2 选 B（想被认可而不是被体谅）+ A3 偏 A，这是 Ni-Te-Fi-Se 的典型结构。INTJ 被误测成 INFJ 的情况非常多。"]);
+ if(a[3]==="B") out.push(["grn","你的 Se 发展得比典型 INFJ 好","这是好事。但如果 A4 选 B 非常确定，也要留意你是否其实是 ISFP / ISTP。"]);
+ if(a[7]==="B") out.push(["grn","你的 Fi 阴影很温和","A8 选 B：你即使受伤也做不出刻意伤人的事。这在 INFJ 里算是保护性因素。"]);
+ if(!out.length) out.push(["grn","INFJ 结论成立","你的答案符合 Ni-Fe-Ti-Se 的典型结构，A 组没有触发任何混淆类型的信号。可以放心把下面的结果当作 INFJ 的解读。"]);
+ return out;
+}
+
+function finish(){
+ var r=compute();
+ save(r);
+ clearProg();
+ topbar.style.display="block";
+ barfill.style.width="100%";
+ progtext.textContent=TOTAL+" / "+TOTAL;
+ backbtn.style.visibility="hidden";
+ started=false;
+
+ var s=SUBS[r.subtype];
+ var d=r.date, ds=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ var h='';
+
+ /* 阴影告警 */
+ if(r.shadow>=41){
+  h+='<div class="alert red"><span class="t">🔴 你正处在（或刚走出）一段重度消耗期</span>'+
+   '阴影总负担 <b>'+r.shadow+'/60</b>。这个阶段有三件事最重要：<br>'+
+   '<b>1. 不做重大决定。</b>不分手、不辞职、不拉黑、不搬家。<br>'+
+   '<b>2. 先修身体，再修心。</b>睡觉、吃饭、晒太阳、走 20 分钟——这不是鸡汤，是唯一的入口。<br>'+
+   '<b>3. 找一个活人说话。</b>他不需要懂你，只需要打断你的循环。<br><br>'+
+   '<span style="color:#ffc9c9">如果这已经持续超过两周，并伴随睡眠严重紊乱、无法完成基本生活事务、持续的空虚或绝望感、伤害自己的念头——请找专业的心理咨询师或精神科医生。这套测试能帮你看清模式，但替代不了临床评估。</span></div>';
+ }
+
+ /* 类型校验 */
+ h+='<div class="card"><h3>第一步 · 类型校验<em>Part A</em></h3>';
+ typeCheck(r).forEach(function(x){ h+='<div class="alert '+x[0]+'" style="margin-top:8px"><span class="t">'+x[1]+'</span>'+x[2]+'</div>'; });
+ h+='</div>';
+
+ /* 亚型 */
+ h+='<div class="hero"><div class="date">'+ds+'</div><div class="lbl">你当下的 INFJ 亚型</div>'+
+   '<h2>'+s.name+'</h2><div class="sub">'+s.en+' · Subtype '+r.subtype+'</div></div>';
+ h+='<div class="card"><h3>你是什么样</h3><div class="para">'+s.desc+'</div>'+
+   '<div class="sectitle" style="margin-top:18px">真实优势</div><ul class="li g">'+s.good.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+
+   '<div class="sectitle">盲区</div><ul class="li o">'+s.blind.map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+
+   '<div class="sectitle">典型崩法</div><div class="para" style="font-size:13.5px;color:#d0cde2">'+s.crash+'</div>'+
+   '<div class="alert grn" style="margin-top:14px"><span class="t">这个阶段该做的事</span>'+s.todo+'</div>'+
+   '<div class="note">亚型不是性格标签，是<b>你当下所处的状态</b>。同一个人一年里会在这四种之间来回切换，所以请记下日期。</div></div>';
+
+ /* 功能地形 */
+ h+='<div class="card"><h3>第二步 · 功能地形图<em>Part B</em></h3>'+
+  fnBlock("ni",r.niH,fnNote("ni",r.niH),fnColor("ni",r.niH))+
+  fnBlock("fe",r.feH,fnNote("fe",r.feH),fnColor("fe",r.feH))+
+  fnBlock("ti",r.tiH,fnNote("ti",r.tiH),fnColor("ti",r.tiH))+
+  fnBlock("se",r.seH,fnNote("se",r.seH),fnColor("se",r.seH))+
+  '<div class="alert '+(r.gap>=9?"red":r.gap>=5?"amb":"grn")+'" style="margin-top:16px">'+
+   '<span class="t">功能平衡指数：落差 '+r.gap+'</span>'+
+   (r.gap>=9?"🔴 失衡型：容易在压力下整体崩盘，需要先补短板再谈发展。":
+    r.gap>=5?"偏科型：短板会在特定场景（亲密关系 / 高压工作 / 长期独处）暴露出来。":
+    "平衡型：四个功能协作良好，抗压能力强。")+'</div>';
+
+ var imb=[];
+ if(r.niI>=7) imb.push("Ni 失衡 "+r.niI+"/10：把“看透本质”当成了不行动的理由");
+ if(r.feI>=7) imb.push("Fe 失衡 "+r.feI+"/10：长期当照顾者，且拒绝之后反复内疚");
+ if(r.tiI>=7) imb.push("Ti 失衡 "+r.tiI+"/10：在脑内反复拆解，但从不输出");
+ if(r.seI>=4) imb.push("Se 失衡 "+r.seI+"/5：把透支身体合理化成“为理想付出的代价”");
+ if(imb.length){
+  h+='<div class="alert amb" style="margin-top:10px"><span class="t">⚠️ 失衡信号</span>'+imb.map(function(x){return "· "+x;}).join("<br>")+'</div>';
+ }
+ if((r.feH>=12)&&(r.seH<=14)){
+  h+='<div class="alert red" style="margin-top:10px"><span class="t">这是 INFJ 最典型的失衡组合</span>'+
+   'Fe 健康 '+r.feH+'/15，Se 健康只有 '+r.seH+'/20。翻成人话就是：<b>你对别人的状态极其敏锐，对自己身体的状态完全失明。</b>这一条基本上决定了你未来几年的健康曲线。</div>';
+ }
+ h+='</div>';
+
+ /* 阴影 */
+ h+='<div class="card"><h3>第三步 · 阴影六项<em>Part C · 越高越危险</em></h3>';
+ r.pairs.forEach(function(v,i){
+  var L=lvl(v), pct=Math.round(v/5*100);
+  var col = v>=3.5?"linear-gradient(90deg,#f87171,#fb923c)":v>=2.1?"linear-gradient(90deg,#fbbf24,#fcd34d)":"linear-gradient(90deg,#34d399,#5eead4)";
+  h+='<div class="fn"><div class="fntop"><span class="fnname">'+PAIRS[i]+'</span>'+
+   '<span class="fnval">'+v.toFixed(1)+' / 5 · '+L[0]+'</span></div>'+
+   '<div class="trk"><i style="width:0;background:'+col+'" data-w="'+pct+'"></i></div></div>';
+ });
+ h+='<div class="alert '+(r.shadow>=41?"red":r.shadow>=25?"amb":"grn")+'" style="margin-top:16px">'+
+  '<span class="t">阴影总负担：'+r.shadow+' / 60</span>'+
+  (r.shadow>=41?"你正处在重度消耗期，先看最上面那条红色提醒。":
+   r.shadow>=25?"中等：有明确的 1–2 个坑，重点治那两个，不要全面开战。":
+   "阴影整合度不错，你大概率处在人生的相对平稳期。")+'</div>';
+
+ /* 组合读法 */
+ var combo=[];
+ if(r.pairs[0]>=3.5&&r.pairs[1]>=3.5) combo.push("<b>Ni-Ti 循环高 + Se 崩溃高</b>：典型的“想死 → 放纵 → 更想死”闭环，这是 INFJ 抑郁期最常见的路径。");
+ if(r.pairs[2]>=3.5&&r.pairs[3]>=3.5) combo.push("<b>Fe 耗竭高 + Fi 恶魔高</b>：关系型危险。你会在长期忍耐后突然爆一次，然后 door slam，代价极大。");
+ if(r.pairs[4]>=3.5&&r.pairs[5]>=3.5) combo.push("<b>批评家高 + Si 顽固高</b>：自我攻击型。不会伤别人，全往自己身上打，容易演变成慢性焦虑。");
+ if(r.pairs[1]>=3.5&&r.pairs[0]<2.5&&r.pairs[2]<2.5) combo.push("<b>只有 Se 崩溃高，其他都低</b>：好消息，你的心理结构是稳的，问题纯粹在身体透支。这是最好治的一种。");
+ if(combo.length) h+='<div class="alert amb" style="margin-top:10px"><span class="t">组合读法</span>'+combo.join("<br><br>")+'</div>';
+ h+='</div>';
+
+ /* D 组 */
+ h+='<div class="card"><h3>第四步 · 红灯与资产<em>Part D</em></h3>';
+ if(r.risks.length){
+  h+='<ul class="li d">'+r.risks.map(function(x){ return "<li><b>"+x.n+"</b>（"+x.v+"/5）</li>"; }).join("")+'</ul>';
+ } else {
+  h+='<div class="alert grn"><span class="t">✅ 五个危险信号都没有亮灯</span>D1–D5 全部低于 4 分。保持住。</div>';
+ }
+ if(r.asset>=4) h+='<div class="alert grn" style="margin-top:10px"><span class="t">🌱 你的核心资产：深度工作能力（'+r.asset+'/5）</span>你能为了真正在意的事长时间独自钻研，不需要外界反馈。这是 INFJ 最强的变现能力，要保护它，也要给它一个出口。</div>';
+ h+='</div>';
+
+ /* 行动方案 */
+ var acts=buildActions(r);
+ h+='<div class="card"><h3>你的行动方案<em>按优先级排序 · 先做前两条就好</em></h3>';
+ acts.forEach(function(a,i){
+  h+='<div class="act"><div class="actn"><div class="actbadge">'+(i+1)+'</div><div class="actt">'+a.t+'</div></div>'+
+   '<div class="actd">'+a.d+'</div><div class="actk">▸ '+a.k+'</div></div>';
+ });
+ h+='<div class="note">INFJ 最常见的失败方式是：第一天列 12 条计划，第三天全崩，然后 Te 批评家开始羞辱自己。<b style="color:#c9c0ff">所以这一个月，请只做前两条。</b></div></div>';
+
+ /* 48 小时协议 */
+ if(r.pairs[2]>=2.5||r.pairs[3]>=2.5||r.shadow>=30){
+  h+='<div class="card"><h3>48 小时冷静协议<em>建议截图保存</em></h3>'+
+   '<div class="para" style="font-size:14px">当我出现以下任一情况：想拉黑某人 / 想辞职 / 想分手 / 想发一条很长的解释消息 / 断联冲动很强——<br><br>'+
+   '<b style="color:#fff;font-size:15px">我先等 48 小时。</b><br><br>'+
+   '这 48 小时里我做三件事：<br>① 睡够<br>② 走够 20 分钟<br>③ 跟一个活人把这件事说完<br><br>'+
+   '48 小时后我还想做，那就做。<b style="color:#a5f0e2">但那时候做的决定，才是我的决定，不是阴影的决定。</b></div></div>';
+ }
+
+ /* 潜力 */
+ h+='<div class="card"><h3>你身上真正值钱的东西</h3><ul class="li g">'+
+  '<li><b>模式识别</b>：别人还在看数据你就看出了趋势。适配用户研究、市场洞察、产品战略、内容策划。前提是配上 Ti 输出能力。</li>'+
+  '<li><b>深度陪伴</b>：你让人愿意说真话，这个能力在 AI 时代反而在涨价。前提是先有边界。</li>'+
+  '<li><b>长期主义复利</b>：你不擅长短平快的博弈，但极擅长“三年做一件事”。主动放弃要求 3 个月出结果的赛道，那不是你的战场。</li>'+
+  '<li><b>安静的领导力</b>：不靠气场，靠“看得远 + 记得住每个人”。适合小团队、专业团队、创作团队。</li>'+
+  '<li><b>跨领域翻译</b>：Ni 让你看见不同领域的同构，Ti 让你讲清楚。你能把技术的讲给人文的听。</li>'+
+  '<li><b>INFJ 是越老越值钱的类型</b>：年轻时靠 Ni+Fe（容易耗），中年 Ti 成熟（能落地、能说清），晚年 Se 整合（终于能享受生活）。你现在受的苦，是在给后面几十年铺路。</li>'+
+  '</ul></div>';
+
+ /* 历史 */
+ var hist=loadAll();
+ if(hist.length>1){
+  h+='<div class="card"><h3>趋势<em>最近 '+Math.min(hist.length,6)+' 次</em></h3><table class="hist"><tr><th>日期</th><th>亚型</th><th>Ni</th><th>Fe</th><th>Ti</th><th>Se</th><th>阴影</th></tr>';
+  hist.slice(0,6).forEach(function(x,i){
+   var prev=hist[i+1];
+   function cell(v,pv){ if(pv==null) return '<td>'+v+'</td>';
+    var d=v-pv, c=d>0?"up":d<0?"dn":"fl", s=d>0?"▲"+d:d<0?"▼"+Math.abs(d):"—";
+    return '<td>'+v+' <span class="'+c+'" style="font-size:10.5px">'+s+'</span></td>'; }
+   h+='<tr><td class="dt">'+x.ds+'</td><td>'+x.sub+'</td>'+cell(x.niH,prev&&prev.niH)+cell(x.feH,prev&&prev.feH)+
+      cell(x.tiH,prev&&prev.tiH)+cell(x.seH,prev&&prev.seH)+cell(x.shadow,prev&&prev.shadow)+'</tr>';
+  });
+  h+='</table><div class="note">箭头是跟上一次比的变化。Ni/Fe/Ti/Se 越高越好，阴影越低越好。</div></div>';
+ }
+
+ h+='<div class="row2"><button class="btn ghost" id="copy">复制完整结果</button>'+
+    '<button class="btn ghost" id="again">重新测一次</button></div>';
+ if(!LSOK){
+  h+='<div class="alert amb" style="margin-top:14px"><span class="t">⚠️ 这个浏览器不允许本地存储</span>你的结果不会被自动保存（微信内置浏览器有时会这样）。想留存的话，点上面的「复制完整结果」，粘贴到备忘录里就行。<b>测试本身完全正常，不影响结果。</b></div>';
+ } else {
+  h+='<div class="note" style="text-align:center">这套题是单个网页文件，不联网、不上传任何数据。<br>可以直接转发给朋友。</div>';
+ }
+
+ h+='<div class="foot">MBTI 与荣格八维是<b>自我理解的语言工具</b>，不是科学测量意义上的心理诊断，也不是人格判决书。它的价值在于给你一套词汇，去描述那些你原本说不清的感受。<br><br>'+
+  '<b>类型不是限制。</b>“我是 INFJ 所以我做不到 X”这句话，本身就是 Si 老顽固在用标签给你封口。<br><br>'+
+  '这套题不能替代临床评估。如有持续的抑郁、焦虑、失眠或自伤念头，请找精神科医生或注册心理咨询师。<br><br>'+
+  'INFJ 深潜 v1.0 · 共 46 题 · 建议每 3 个月重测一次 B/C 组<br><br>'+
+  '本页面是单文件网页，离线可用，<b>不收集也不上传任何数据</b>。你的答案和结果只保存在打开它的那台设备上。</div>';
+
+ view.innerHTML='<div class="screen res">'+h+'</div>';
+ window.scrollTo(0,0);
+
+ /* 动画 */
+ setTimeout(function(){
+  Array.prototype.forEach.call(view.querySelectorAll(".trk i"),function(el){ el.style.width=el.getAttribute("data-w")+"%"; });
+ },80);
+
+ document.getElementById("copy").onclick=function(){ copyText(buildText(r)); };
+ document.getElementById("again").onclick=function(){ clearProg(); ans={}; cur=0; started=true; renderQ(); };
+ lastResult=r;
+}
+
+var lastResult=null;
+
+function buildText(r){
+ var s=SUBS[r.subtype];
+ var ds=r.date.getFullYear()+"-"+String(r.date.getMonth()+1).padStart(2,"0")+"-"+String(r.date.getDate()).padStart(2,"0");
+ var t=[];
+ t.push("【INFJ 深潜 · 测试结果】"+ds);
+ t.push("");
+ t.push("◆ 当下亚型："+s.name+"（"+s.en+"）");
+ t.push("◆ 功能健康分：Ni "+r.niH+"/15 · Fe "+r.feH+"/15 · Ti "+r.tiH+"/15 · Se "+r.seH+"/20");
+ t.push("◆ 功能失衡分：Ni "+r.niI+"/10 · Fe "+r.feI+"/10 · Ti "+r.tiI+"/10 · Se "+r.seI+"/5");
+ t.push("◆ 平衡指数（落差）："+r.gap);
+ t.push("");
+ t.push("◆ 阴影六项（越高越危险）：");
+ r.pairs.forEach(function(v,i){ t.push("  "+PAIRS[i]+"："+v.toFixed(1)+"/5 "+lvl(v)[0]); });
+ t.push("◆ 阴影总负担："+r.shadow+"/60");
+ t.push("");
+ if(r.risks.length){ t.push("◆ 亮红灯的信号："+r.risks.map(function(x){return x.n+"("+x.v+"/5)";}).join("、")); }
+ else { t.push("◆ 亮红灯的信号：无"); }
+ t.push("◆ 深度工作资产："+r.asset+"/5");
+ t.push("");
+ t.push("◆ 行动方案（按优先级）：");
+ buildActions(r).forEach(function(a,i){ t.push("  "+(i+1)+". "+a.t); });
+ t.push("");
+ t.push("◆ 亚型解读："+s.desc.replace(/<[^>]+>/g,""));
+ t.push("◆ 该做的事："+s.todo.replace(/<[^>]+>/g,""));
+ t.push("");
+ t.push("（MBTI 是自我理解工具，不是心理诊断。如有持续困扰请寻求专业帮助。）");
+ return t.join("\n");
+}
+
+function copyText(t){
+ function fb(){
+  var ta=document.createElement("textarea");
+  ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand("copy"); toast("已复制到剪贴板"); }
+  catch(e){ toast("复制失败，请长按手动选择"); }
+  document.body.removeChild(ta);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(function(){ toast("已复制到剪贴板"); },fb);
+ } else fb();
+}
+
+/* ================= 本地存储 ================= */
+var LSKEY="infj_deep_v1";
+var LSOK=(function(){ try{ var k="__probe__"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return true; }catch(e){ return false; } })();
+var PROGKEY="infj_deep_progress";
+function saveProg(){ if(!LSOK) return; try{ localStorage.setItem(PROGKEY, JSON.stringify({ans:ans,cur:cur})); }catch(e){} }
+function loadProg(){ if(!LSOK) return null; try{ var s=localStorage.getItem(PROGKEY); if(!s) return null; var o=JSON.parse(s); return (o&&typeof o==="object")?o:null; }catch(e){ return null; } }
+function clearProg(){ try{ localStorage.removeItem(PROGKEY); }catch(e){} }
+function loadAll(){ try{ var s=localStorage.getItem(LSKEY); return s?JSON.parse(s):[]; }catch(e){ return []; } }
+function save(r){
+ var rec={ds:r.date.getFullYear()+"-"+String(r.date.getMonth()+1).padStart(2,"0")+"-"+String(r.date.getDate()).padStart(2,"0")+" "+String(r.date.getHours()).padStart(2,"0")+":"+String(r.date.getMinutes()).padStart(2,"0"),
+  sub:SUBS[r.subtype].name, niH:r.niH, feH:r.feH, tiH:r.tiH, seH:r.seH, gap:r.gap, shadow:r.shadow,
+  niI:r.niI, feI:r.feI, tiI:r.tiI, seI:r.seI, pairs:r.pairs, risks:r.risks.map(function(x){return x.n;}), asset:r.asset};
+ var all=loadAll(); all.unshift(rec); if(all.length>40) all=all.slice(0,40);
+ try{ localStorage.setItem(LSKEY,JSON.stringify(all)); }catch(e){}
+}
+function renderHistory(){
+ var all=loadAll();
+ topbar.style.display="block"; barfill.style.width="0%"; progtext.textContent="历史记录";
+ backbtn.style.visibility="visible"; backbtn.onclick=function(){ backbtn.onclick=function(){ if(cur>0){cur--;renderQ();} }; renderCover(); };
+ var h='<div class="screen"><div class="sectitle">本地历史</div>';
+ if(!all.length){
+  h+='<div class="card"><div class="para">还没有记录。做完一次测试之后，结果会自动存在这台设备的浏览器里。</div></div>';
+ } else {
+  h+='<div class="card"><table class="hist"><tr><th>日期</th><th>亚型</th><th>Ni</th><th>Fe</th><th>Ti</th><th>Se</th><th>阴影</th></tr>';
+  all.slice(0,20).forEach(function(x){
+   h+='<tr><td class="dt">'+x.ds+'</td><td>'+x.sub+'</td><td>'+x.niH+'</td><td>'+x.feH+'</td><td>'+x.tiH+'</td><td>'+x.seH+'</td><td>'+x.shadow+'</td></tr>';
+  });
+  h+='</table><div class="note">数据只存在你自己的浏览器里（localStorage），不会上传到任何地方。清除浏览器数据会一并清除。</div></div>';
+  h+='<button class="btn ghost mini" id="clr">清空历史记录</button>';
+ }
+ h+='<button class="btn" id="bk">返回封面</button></div>';
+ view.innerHTML=h;
+ var bk=document.getElementById("bk"); if(bk) bk.onclick=renderCover;
+ var cl=document.getElementById("clr"); if(cl) cl.onclick=function(){ try{localStorage.removeItem(LSKEY);}catch(e){} toast("已清空"); renderHistory(); };
+ window.scrollTo(0,0);
+}
+
+renderCover();
+</script>
+</body>
+</html>
